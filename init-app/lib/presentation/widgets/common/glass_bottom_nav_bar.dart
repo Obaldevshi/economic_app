@@ -126,7 +126,6 @@ class _NavItem extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: foreground,
-                      fontSize: 10,
                       letterSpacing: 0,
                       fontWeight: isSelected
                           ? FontWeight.w700

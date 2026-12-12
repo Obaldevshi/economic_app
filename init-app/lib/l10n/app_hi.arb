@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "पासवर्ड बहुत लंबा है: अधिकतम 72 UTF-8 बाइट। एक अक्षर कई बाइट ले सकता है।",
   "downloadAndroidApp": "Android के लिए डाउनलोड करें · APK",
   "lastNameOptional": "उपनाम (वैकल्पिक)",
   "lightPalette": "हल्की थीम के रंग",

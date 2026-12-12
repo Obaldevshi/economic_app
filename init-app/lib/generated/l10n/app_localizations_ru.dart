@@ -9,6 +9,10 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get passwordTooLong =>
+      'Пароль слишком длинный: максимум 72 байта UTF-8 (один символ может занимать несколько байтов).';
+
+  @override
   String get downloadAndroidApp => 'Скачать для Android · APK';
 
   @override

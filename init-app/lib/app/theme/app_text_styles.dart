@@ -6,8 +6,8 @@ class AppTextStyles {
   AppTextStyles._();
 
   // Font Family
-  static const String fontFamily = 'sans-serif';
-  static const String displayFamily = 'serif';
+  static const String fontFamily = 'Onest';
+  static const String displayFamily = 'Literata';
 
   // Display Styles (Large headers)
   static const TextStyle displayLarge = TextStyle(

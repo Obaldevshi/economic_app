@@ -20,7 +20,7 @@ class PasswordResetRepository(BaseRepository):
     def allow(self, key, now, seconds, maximum):
         # Locks survive until the caller commits: counters work across workers.
         self.lock_key(key)
-        row = self.db.query(PasswordResetLimit).filter_by(bucket_key=key).first()
+        row = self.db.query(PasswordResetLimit).filter_by(bucket_key=key).with_for_update().first()
         if row is None:
             row = PasswordResetLimit(bucket_key=key, window_start=now, hits=0)
             self.db.add(row)
@@ -31,6 +31,16 @@ class PasswordResetRepository(BaseRepository):
         row.hits += 1
         self.db.flush()
         return True
+
+    def prune_expired_limits(self, now):
+        # Bound cleanup work and skip counters currently used by another worker.
+        expired = self.db.query(PasswordResetLimit.id).filter(
+            PasswordResetLimit.window_start < now - timedelta(days=2)
+        ).with_for_update(skip_locked=True).limit(500).all()
+        if expired:
+            self.db.query(PasswordResetLimit).filter(
+                PasswordResetLimit.id.in_([row.id for row in expired])
+            ).delete(synchronize_session=False)
 
     def challenge(self, email_key):
         return self.db.query(PasswordResetChallenge).filter_by(email_key=email_key).populate_existing().with_for_update().first()

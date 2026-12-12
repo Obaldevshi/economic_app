@@ -50,6 +50,7 @@ class AppColors {
   static const Color success = Color(0xFF4E7654);
   static const Color warning = Color(0xFFA9732F);
   static const Color error = Color(0xFFB5483B);
+  static const Color errorDark = Color(0xFFFFB4AB);
   static const Color info = Color(0xFF4A6970);
 
   static const Color backgroundDark = Color(0xFF1C2026);

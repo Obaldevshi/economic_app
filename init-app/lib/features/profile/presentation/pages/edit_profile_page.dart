@@ -107,7 +107,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             body: AppLayoutItemBuilder<Widget>(
               narrow: () => _buildNarrow(context),
               wide: () => _buildWide(context),
-            )(context),
+            )(context, width: 1000),
           );
         },
       ),
@@ -175,7 +175,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       Expanded(child: _buildLastNameField(context)),
                     ],
                   ),
-                )(context),
+                )(context, width: 1200),
                 const SizedBox(height: AppDimensions.spaceM),
                 _buildEmailField(context),
               ],
@@ -216,13 +216,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       controller: _emailController,
       labelText: context.l10n.email,
       keyboardType: TextInputType.emailAddress,
-      validator: (value) {
-        if (value == null || value.isEmpty) return context.l10n.emailRequired;
-        if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-          return context.l10n.emailInvalid;
-        }
-        return null;
-      },
+      validator: (value) => ValidationUtils.validateEmail(value, context),
     );
   }
 

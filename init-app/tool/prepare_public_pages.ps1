@@ -16,7 +16,16 @@ function Render-PublicPage([string]$template, [hashtable]$replacements) {
     $html = Get-Content -LiteralPath (Join-Path $PSScriptRoot $template) -Raw
     foreach ($key in $replacements.Keys) { $html = $html.Replace('{{' + $key + '}}', [string]$replacements[$key]) }
     if ($html -match '\{\{[A-Z_]+\}\}') { throw "Unresolved public page placeholder in $template" }
-    return $html
+    # Keep these static documents script-free except for their own JS files.
+    # Block native form submissions even if the account page's script fails.
+    $connect = if ($template -eq 'deletion.template.html') {
+        ([uri]$apiBase).GetLeftPart([System.UriPartial]::Authority)
+    } else { "'none'" }
+    $policyMeta = "<meta http-equiv=`"Content-Security-Policy`" content=`"default-src 'self'; connect-src $connect; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'`">"
+    if ($template -ne 'deletion.template.html') {
+        $policyMeta += '<meta name="referrer" content="no-referrer">'
+    }
+    return $html.Replace('<meta charset="utf-8">', '<meta charset="utf-8">' + $policyMeta)
 }
 function Render-Policy([string]$language) {
     $content = $policy.$language

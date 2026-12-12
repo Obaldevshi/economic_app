@@ -1,4 +1,5 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr, Field
+from app.schemas.password import CurrentPassword
 
 
 class Token(BaseModel):
@@ -8,5 +9,5 @@ class Token(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: str
-    password: str
+    email: EmailStr = Field(max_length=254)
+    password: CurrentPassword

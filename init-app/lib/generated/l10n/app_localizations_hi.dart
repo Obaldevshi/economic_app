@@ -9,6 +9,10 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
+  String get passwordTooLong =>
+      'पासवर्ड बहुत लंबा है: अधिकतम 72 UTF-8 बाइट। एक अक्षर कई बाइट ले सकता है।';
+
+  @override
   String get downloadAndroidApp => 'Android के लिए डाउनलोड करें · APK';
 
   @override

@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "Contraseña demasiado larga: máximo 72 bytes UTF-8. Un carácter puede ocupar varios bytes.",
   "downloadAndroidApp": "Descargar para Android · APK",
   "lastNameOptional": "Apellido (opcional)",
   "lightPalette": "Paleta clara",

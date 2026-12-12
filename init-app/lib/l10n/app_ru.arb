@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "Пароль слишком длинный: максимум 72 байта UTF-8 (один символ может занимать несколько байтов).",
   "downloadAndroidApp": "Скачать для Android · APK",
   "lastNameOptional": "Фамилия (необязательно)",
   "lightPalette": "Палитра светлой темы",

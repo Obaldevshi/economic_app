@@ -9,6 +9,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get passwordTooLong =>
+      'Password is too long: at most 72 UTF-8 bytes (a character may use several bytes).';
+
+  @override
   String get downloadAndroidApp => 'Download for Android · APK';
 
   @override

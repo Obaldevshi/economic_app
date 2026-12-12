@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:mobile_template/core/extensions/build_context_extensions.dart';
 import 'package:flutter/material.dart';
 
@@ -30,6 +31,11 @@ class ValidationUtils {
       return context != null
           ? context.l10n.passwordTooShort(8)
           : 'Password must be at least 8 characters';
+    }
+    if (utf8.encode(value).length > 72) {
+      return context != null
+          ? context.l10n.passwordTooLong
+          : 'Password must be at most 72 UTF-8 bytes';
     }
     return null;
   }

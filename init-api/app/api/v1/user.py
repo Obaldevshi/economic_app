@@ -9,7 +9,7 @@ router = APIRouter()
 
 
 @router.get("/", status_code=status.HTTP_200_OK)
-async def get_user(
+def get_user(
     user_service: UserServiceDep,
     current_user: CurrentUserDep
 ) -> SuccessResponse:
@@ -19,7 +19,7 @@ async def get_user(
 
 
 @router.put("/", status_code=status.HTTP_200_OK)
-async def update_user(
+def update_user(
     user_service: UserServiceDep,
     current_user: CurrentUserDep,
     user_data: UserUpdate
@@ -30,7 +30,7 @@ async def update_user(
 
 
 @router.delete("/", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_user(
+def delete_user(
     user_service: UserServiceDep,
     current_user: CurrentUserDep
 ):
@@ -38,7 +38,7 @@ async def delete_user(
 
 
 @router.post("/change-password", status_code=status.HTTP_200_OK)
-async def change_password(
+def change_password(
     user_service: UserServiceDep,
     current_user: CurrentUserDep,
     password_data: PasswordChange

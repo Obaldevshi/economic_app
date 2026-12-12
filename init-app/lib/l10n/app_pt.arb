@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "Senha muito longa: no máximo 72 bytes UTF-8. Um caractere pode ocupar vários bytes.",
   "downloadAndroidApp": "Baixar para Android · APK",
   "lastNameOptional": "Sobrenome (opcional)",
   "lightPalette": "Paleta clara",

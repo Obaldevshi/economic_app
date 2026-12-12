@@ -27,6 +27,19 @@ class $AssetsEnvGen {
   List<String> get values => [aEnv, aEnvExample];
 }
 
+class $AssetsFontsGen {
+  const $AssetsFontsGen();
+
+  /// File path: assets/fonts/OFL-literata.txt
+  String get oFLLiterata => 'assets/fonts/OFL-literata.txt';
+
+  /// File path: assets/fonts/OFL-onest.txt
+  String get oFLOnest => 'assets/fonts/OFL-onest.txt';
+
+  /// List of all assets
+  List<String> get values => [oFLLiterata, oFLOnest];
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -77,6 +90,7 @@ class Assets {
   const Assets._();
 
   static const $AssetsEnvGen env = $AssetsEnvGen();
+  static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLegalGen legal = $AssetsLegalGen();

@@ -9,6 +9,10 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get passwordTooLong =>
+      'Mot de passe trop long : 72 octets UTF-8 maximum. Un caractère peut utiliser plusieurs octets.';
+
+  @override
   String get downloadAndroidApp => 'Télécharger pour Android · APK';
 
   @override

@@ -6,6 +6,8 @@ from decimal import Decimal
 from xml.etree import ElementTree
 
 import httpx
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.concurrency import run_in_threadpool
 from app.repositories.exchange_rate_repository import ExchangeRateRepository
 
 SUPPORTED_CURRENCIES = ("RUB", "USD", "EUR", "KZT", "BRL", "CNY", "INR", "SAR")
@@ -23,12 +25,18 @@ class ExchangeRateService:
         async with self._lock:
             repository = ExchangeRateRepository(db)
             if self._snapshot is None:
-                last = repository.get_last()
+                last = await run_in_threadpool(repository.get_last)
                 if last:
                     self._snapshot = {"as_of": last.as_of, "fetched_at": last.fetched_at,
                                       "source": SOURCE,
                                       "rub_per_unit": {code: Decimal(value) for code, value in last.rub_per_unit.items()}}
-                db.commit()  # No database transaction held during the HTTP call.
+                    # A fresh persisted snapshot must not delay the first screen
+                    # with an unnecessary external HTTP request after restart.
+                    fetched_at = last.fetched_at.replace(tzinfo=timezone.utc) if last.fetched_at.tzinfo is None else last.fetched_at
+                    age = (datetime.now(timezone.utc) - fetched_at).total_seconds()
+                    if 0 <= age < 3600:
+                        self._next_attempt = time.monotonic() + (3600 - age)
+                await run_in_threadpool(db.commit)  # No transaction during HTTP.
             if time.monotonic() >= self._next_attempt:
                 try:
                     async with httpx.AsyncClient(timeout=8, follow_redirects=False) as client:
@@ -60,11 +68,12 @@ class ExchangeRateService:
                         "as_of": effective_date, "fetched_at": datetime.now(timezone.utc),
                         "source": SOURCE, "rub_per_unit": rates,
                     }
-                    repository.save(candidate)
+                    await run_in_threadpool(repository.save, candidate)
                     self._snapshot = candidate
                     self._next_attempt = time.monotonic() + 3600
                     self._failed = False
-                except (httpx.HTTPError, ValueError, KeyError, TypeError, ElementTree.ParseError, ArithmeticError):
+                except (httpx.HTTPError, ValueError, KeyError, TypeError, ElementTree.ParseError, ArithmeticError, SQLAlchemyError):
+                    await run_in_threadpool(db.rollback)
                     self._next_attempt = time.monotonic() + 60
                     self._failed = True
                     return self._result(unavailable=True)

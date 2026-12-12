@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "كلمة المرور طويلة جدًا: الحد الأقصى 72 بايت UTF-8، وقد يستخدم الحرف أكثر من بايت.",
   "downloadAndroidApp": "تنزيل تطبيق Android · APK",
   "lastNameOptional": "اسم العائلة (اختياري)",
   "lightPalette": "ألوان المظهر الفاتح",

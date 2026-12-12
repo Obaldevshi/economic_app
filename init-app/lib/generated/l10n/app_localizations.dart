@@ -112,6 +112,12 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @passwordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is too long: at most 72 UTF-8 bytes (a character may use several bytes).'**
+  String get passwordTooLong;
+
   /// No description provided for @downloadAndroidApp.
   ///
   /// In en, this message translates to:

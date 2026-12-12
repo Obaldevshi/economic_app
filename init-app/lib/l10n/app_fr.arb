@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "Mot de passe trop long : 72 octets UTF-8 maximum. Un caractère peut utiliser plusieurs octets.",
   "downloadAndroidApp": "Télécharger pour Android · APK",
   "lastNameOptional": "Nom (facultatif)",
   "lightPalette": "Palette claire",

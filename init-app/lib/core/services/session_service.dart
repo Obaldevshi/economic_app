@@ -67,14 +67,16 @@ class SessionService extends ChangeNotifier {
     } catch (error, stackTrace) {
       // WebCrypto throws OperationError when legacy values were encrypted by
       // different keys. Treat an unreadable token as an expired session.
-      debugPrint('Failed to restore secure session: $error');
+      debugPrint('Failed to restore secure session: ${error.runtimeType}');
       debugPrintStack(stackTrace: stackTrace);
       _resetInMemorySession();
 
       try {
         await _deleteStoredSession();
       } catch (deleteError) {
-        debugPrint('Failed to remove unreadable secure session: $deleteError');
+        debugPrint(
+          'Failed to remove unreadable secure session: ${deleteError.runtimeType}',
+        );
       }
     }
   }

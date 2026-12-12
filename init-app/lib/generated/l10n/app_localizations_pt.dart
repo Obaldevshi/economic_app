@@ -9,6 +9,10 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get passwordTooLong =>
+      'Senha muito longa: no máximo 72 bytes UTF-8. Um caractere pode ocupar vários bytes.';
+
+  @override
   String get downloadAndroidApp => 'Baixar para Android · APK';
 
   @override

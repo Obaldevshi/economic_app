@@ -1,7 +1,8 @@
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
-from jose import JWTError, jwt
+import jwt
+from jwt import InvalidTokenError
 from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
@@ -17,13 +18,18 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"),
-        hashed_password.encode("utf-8"),
-    )
+    try:
+        encoded = plain_password.encode("utf-8")
+        if len(encoded) > 72:
+            return False  # Never silently truncate a password.
+        return bcrypt.checkpw(encoded, hashed_password.encode("utf-8"))
+    except (ValueError, TypeError, AttributeError):
+        return False
 
 
 def get_password_hash(password: str) -> str:
+    if len(password.encode("utf-8")) > 72:
+        raise ValueError("Password exceeds 72 UTF-8 bytes")
     return bcrypt.hashpw(
         password.encode("utf-8"),
         bcrypt.gensalt(),
@@ -46,7 +52,8 @@ def create_access_token(user_id: str, email: str, expires_delta: timedelta = Non
 
 def verify_token(token: str) -> dict:
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
+        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm],
+                             options={"require": ["exp", "user_id", "email"]})
         user_id = payload.get("user_id")
         email = payload.get("email")
 
@@ -54,7 +61,7 @@ def verify_token(token: str) -> dict:
             return None
 
         return payload
-    except JWTError:
+    except InvalidTokenError:
         return None
 
 

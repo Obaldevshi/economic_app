@@ -29,11 +29,14 @@ try:
     engine.dispose()
     print("DB connection: OK")
 except Exception as exc:
-    print(f"DB connection: FAIL — {exc}")
+    print(f"DB connection: FAIL — {type(exc).__name__}")
     sys.exit(1)
 PY
 
 echo "Running migrations..."
 alembic upgrade head
 echo "Starting API on 0.0.0.0:${PORT}..."
-exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT}"
+# The immediate Caddy peer observed on this Timeweb app's isolated bridge.
+# Override on another host or if the proxy is moved. Never trust arbitrary peers.
+exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT}" \
+    --proxy-headers --forwarded-allow-ips "${FORWARDED_ALLOW_IPS-172.18.0.3}"

@@ -9,6 +9,9 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get passwordTooLong => '密码过长：最多 72 个 UTF-8 字节，一个字符可能占多个字节。';
+
+  @override
   String get downloadAndroidApp => '下载 Android 应用 · APK';
 
   @override

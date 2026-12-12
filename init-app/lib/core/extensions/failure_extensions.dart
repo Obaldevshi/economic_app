@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 extension FailureLocalization on Failure {
   String localizedMessage(BuildContext context) {
     final custom = switch (message) {
+      'Invalid email or password' => context.l10n.errorInvalidCredentials,
+      'Too many authentication attempts' => context.l10n.errorTooManyRequests,
       'Password reset code is invalid or expired' =>
         context.l10n.resetCodeInvalid,
       'Password reset email is unavailable' =>

@@ -11,6 +11,9 @@
 class FontFamily {
   FontFamily._();
 
-  /// Font family: Quicksand
-  static const String quicksand = 'Quicksand';
+  /// Font family: Literata
+  static const String literata = 'Literata';
+
+  /// Font family: Onest
+  static const String onest = 'Onest';
 }

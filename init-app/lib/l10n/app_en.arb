@@ -1,4 +1,5 @@
 {
+  "passwordTooLong": "Password is too long: at most 72 UTF-8 bytes (a character may use several bytes).",
   "downloadAndroidApp": "Download for Android · APK",
   "lastNameOptional": "Last name (optional)",
   "lightPalette": "Light theme palette",

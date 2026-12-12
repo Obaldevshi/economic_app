@@ -62,6 +62,7 @@ class _LoginPageState extends State<LoginPage> {
       builder: (context, state) {
         return AuthScrollScaffold(
           hero: LoginHeroSection(
+            showProductStory: true,
             title: context.l10n.welcomeBack,
             subtitle: context.l10n.loginSubtitle,
             action: kIsWeb

@@ -41,19 +41,23 @@ async def confirm_password_reset(data: PasswordResetConfirm, request: Request, s
 
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
-async def register(
+def register(
     auth_service: AuthServiceDep,
-    user_data: UserCreate
+    user_data: UserCreate,
+    request: Request,
 ) -> SuccessResponse:
+    auth_service.check_attempts(request.client.host if request.client else "unknown", "register")
     user = auth_service.create_user(user_data)
     user_response = UserResponse.model_validate(user)
     return SuccessResponse(message=AuthMessages.REGISTER_SUCCESS.value, data=user_response)
 
 
 @router.post("/login", status_code=status.HTTP_200_OK)
-async def login(
+def login(
     auth_service: AuthServiceDep,
-    login_data: LoginRequest
+    login_data: LoginRequest,
+    request: Request,
 ) -> SuccessResponse:
+    auth_service.check_attempts(request.client.host if request.client else "unknown", "login", str(login_data.email))
     token = auth_service.authenticate_user(login_data)
     return SuccessResponse(message=AuthMessages.LOGIN_SUCCESS.value, data=token)

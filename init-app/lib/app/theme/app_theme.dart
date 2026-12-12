@@ -391,7 +391,7 @@ class AppTheme {
         onSecondaryContainer: AppColors.onSurfaceDark,
         surfaceContainerLow: AppColors.backgroundDark,
         surfaceContainer: AppColors.surfaceVariantDark,
-        error: AppColors.error,
+        error: AppColors.errorDark,
       ),
 
       // App Bar Theme
@@ -482,7 +482,9 @@ class AppTheme {
         fillColor: AppColors.surfaceVariantDark,
         contentPadding: AppDimensions.paddingAllM,
         hintStyle: AppTextStyles.hintTextDark,
-        errorStyle: AppTextStyles.errorText,
+        errorStyle: AppTextStyles.errorText.copyWith(
+          color: AppColors.errorDark,
+        ),
         border: OutlineInputBorder(
           borderRadius: AppDimensions.borderRadiusM,
           borderSide: const BorderSide(
@@ -507,14 +509,14 @@ class AppTheme {
         errorBorder: OutlineInputBorder(
           borderRadius: AppDimensions.borderRadiusM,
           borderSide: const BorderSide(
-            color: AppColors.error,
+            color: AppColors.errorDark,
             width: AppDimensions.textFieldBorderWidth,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: AppDimensions.borderRadiusM,
           borderSide: const BorderSide(
-            color: AppColors.error,
+            color: AppColors.errorDark,
             width: AppDimensions.textFieldBorderWidthFocused,
           ),
         ),

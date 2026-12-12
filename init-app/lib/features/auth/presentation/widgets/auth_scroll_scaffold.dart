@@ -63,7 +63,7 @@ class _AuthScrollScaffoldState extends State<AuthScrollScaffold> {
                       keyboardInset: keyboardInset,
                       bottomSafe: bottomSafe,
                     ),
-                  )(context),
+                  )(context, width: 900),
                 ),
               );
             },
@@ -84,7 +84,14 @@ class _AuthScrollScaffoldState extends State<AuthScrollScaffold> {
         parent: BouncingScrollPhysics(),
       ),
       slivers: [
-        SliverToBoxAdapter(child: widget.hero),
+        SliverToBoxAdapter(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: widget.hero,
+            ),
+          ),
+        ),
         SliverFillRemaining(
           hasScrollBody: false,
           fillOverscroll: true,

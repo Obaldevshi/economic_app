@@ -11,7 +11,7 @@ from app.api.v1.router import api_router
 from app.api.health import router as health_router
 from app.core.exceptions import BaseError
 from app.core.responses import SuccessResponse
-from app.core.middleware import RequestLoggingMiddleware
+from app.core.middleware import RequestLoggingMiddleware, SecurityHeadersMiddleware
 
 logging.basicConfig(
     level=logging.DEBUG if settings.debug else logging.INFO,
@@ -28,19 +28,21 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 @app.exception_handler(BaseError)
 async def base_error_handler(_: Request, exc: BaseError):
-    return JSONResponse(status_code=exc.status_code, content={"status_code": exc.status_code, "message": exc.message})
+    return JSONResponse(status_code=exc.status_code, content={"status_code": exc.status_code, "message": exc.message},
+                        headers=exc.headers)
 
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError):
-    errors = exc.errors()
-    if request.url.path.startswith("/api/v1/auth/"):
-        # Validation must not echo passwords or recovery codes into responses.
-        errors = [{key: value for key, value in error.items() if key != "input"} for error in errors]
+    # Apply to ALL routes, including /user/change-password. Missing-field errors
+    # can contain the complete request body, while ctx may carry validator data.
+    errors = [{key: value for key, value in error.items() if key in {"loc", "msg", "type"}}
+              for error in exc.errors()]
     return JSONResponse(
         status_code=422,
         content={

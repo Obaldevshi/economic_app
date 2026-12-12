@@ -59,7 +59,9 @@ class ProfilePage extends StatelessWidget {
         final profile = state.data.profile;
 
         if (!isLoading && profile == null) {
-          return Center(child: Text(context.l10n.error));
+          return SavingsLoadError(
+            onRetry: () => context.read<ProfileBloc>().add(GetProfileEvent()),
+          );
         }
 
         return ScrollShell(
@@ -90,7 +92,7 @@ class ProfilePage extends StatelessWidget {
                     localeService,
                     sessionService,
                   ),
-                )(context),
+                )(context, width: 1000),
         );
       },
     );

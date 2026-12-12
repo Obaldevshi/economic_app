@@ -14,6 +14,7 @@ class LoginHeroSection extends StatelessWidget {
     this.showBackButton = false,
     this.onBackPressed,
     this.action,
+    this.showProductStory = false,
     super.key,
   });
 
@@ -22,12 +23,14 @@ class LoginHeroSection extends StatelessWidget {
   final bool showBackButton;
   final VoidCallback? onBackPressed;
   final Widget? action;
+  final bool showProductStory;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isWide = AppLayoutItemBuilder<bool>.values(narrow: false, wide: true)(
       context,
+      width: 900,
     );
 
     return Padding(
@@ -45,9 +48,23 @@ class LoginHeroSection extends StatelessWidget {
             ? CrossAxisAlignment.start
             : CrossAxisAlignment.center,
         children: [
-          const Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: LanguageSelector(onDark: true),
+          Row(
+            children: [
+              if (!isWide) ...[
+                const BrandMark(size: 36, onDark: true),
+                const SizedBox(width: AppDimensions.spaceS),
+                Expanded(
+                  child: Text(
+                    context.l10n.appName,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ] else
+                const Spacer(),
+              const Flexible(child: LanguageSelector(onDark: true)),
+            ],
           ),
           if (showBackButton)
             Align(
@@ -58,25 +75,30 @@ class LoginHeroSection extends StatelessWidget {
                 color: Colors.white,
               ),
             ),
-          Align(
-            alignment: isWide
-                ? AlignmentDirectional.centerStart
-                : Alignment.center,
-            child: const BrandMark(size: 60, onDark: true),
-          ),
-          const SizedBox(height: AppDimensions.spaceL),
-          Text(
-            context.l10n.appName,
-            style: theme.textTheme.displaySmall?.copyWith(color: Colors.white),
-            textAlign: isWide ? TextAlign.start : TextAlign.center,
-          ),
-          const SizedBox(height: AppDimensions.spaceL),
-          Align(
-            alignment: isWide
-                ? AlignmentDirectional.centerStart
-                : Alignment.center,
-            child: Container(width: 44, height: 2, color: AppColors.accent),
-          ),
+          if (isWide) ...[
+            const SizedBox(height: AppDimensions.spaceL),
+            Align(
+              alignment: isWide
+                  ? AlignmentDirectional.centerStart
+                  : Alignment.center,
+              child: const BrandMark(size: 60, onDark: true),
+            ),
+            const SizedBox(height: AppDimensions.spaceL),
+            Text(
+              context.l10n.appName,
+              style: theme.textTheme.displaySmall?.copyWith(
+                color: Colors.white,
+              ),
+              textAlign: isWide ? TextAlign.start : TextAlign.center,
+            ),
+            const SizedBox(height: AppDimensions.spaceL),
+            Align(
+              alignment: isWide
+                  ? AlignmentDirectional.centerStart
+                  : Alignment.center,
+              child: Container(width: 44, height: 2, color: AppColors.accent),
+            ),
+          ],
           const SizedBox(height: AppDimensions.spaceL),
           Text(
             title,
@@ -96,6 +118,43 @@ class LoginHeroSection extends StatelessWidget {
           if (action != null) ...[
             const SizedBox(height: AppDimensions.spaceL),
             action!,
+          ],
+          if (isWide && showProductStory) ...[
+            const SizedBox(height: AppDimensions.spaceXL),
+            Text(
+              context.l10n.appTagline,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: AppDimensions.spaceM),
+            for (final step in [
+              ('01', context.l10n.recordSaving),
+              ('02', context.l10n.goals),
+              ('03', context.l10n.forecastTab),
+            ])
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(
+                  children: [
+                    Text(
+                      step.$1,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
+                    const SizedBox(width: AppDimensions.spaceM),
+                    Expanded(
+                      child: Text(
+                        step.$2,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ],
       ),

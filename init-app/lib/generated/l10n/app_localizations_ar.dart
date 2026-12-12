@@ -9,6 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get passwordTooLong =>
+      'كلمة المرور طويلة جدًا: الحد الأقصى 72 بايت UTF-8، وقد يستخدم الحرف أكثر من بايت.';
+
+  @override
   String get downloadAndroidApp => 'تنزيل تطبيق Android · APK';
 
   @override

@@ -39,4 +39,6 @@
     try {await request('/users/',{method:'DELETE',headers:{Authorization:'Bearer '+token}});reset();$('login').hidden=true;$('status').textContent=text('success');}
     catch(error) {failed(error);} finally {working(false);}
   });
+  // Only enable submission once the handler can prevent browser navigation.
+  $('authenticate').disabled = false;
 })();

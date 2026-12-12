@@ -1,4 +1,3 @@
-import 'package:mobile_template/app/theme/app_colors.dart';
 import 'package:mobile_template/app/theme/app_dimensions.dart';
 import 'package:mobile_template/core/extensions/build_context_extensions.dart';
 import 'package:mobile_template/presentation/widgets/common/glass_surface_card.dart';
@@ -19,13 +18,15 @@ class EditProfileDangerZone extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.warning_amber_rounded, color: AppColors.error),
+              Icon(Icons.warning_amber_rounded, color: theme.colorScheme.error),
               const SizedBox(width: AppDimensions.spaceS),
-              Text(
-                context.l10n.dangerZone,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: AppColors.error,
-                  fontWeight: FontWeight.w700,
+              Expanded(
+                child: Text(
+                  context.l10n.dangerZone,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -41,10 +42,13 @@ class EditProfileDangerZone extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onDelete,
             icon: const Icon(Icons.delete_forever_outlined),
-            label: Text(context.l10n.deleteAccount),
+            label: Text(
+              context.l10n.deleteAccount,
+              textAlign: TextAlign.center,
+            ),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.error,
-              side: const BorderSide(color: AppColors.error),
+              foregroundColor: theme.colorScheme.error,
+              side: BorderSide(color: theme.colorScheme.error),
               minimumSize: const Size.fromHeight(AppDimensions.buttonHeightM),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppDimensions.radius),

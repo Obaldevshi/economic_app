@@ -1,6 +1,7 @@
 @import url('./legal.css');
 
 :root{--muted:#58616b;--surface:#fffaf1;--wash:#e6dfd2;--rust:#965238}
+body{font-family:Onest,system-ui,sans-serif}h1,h2,.receipt .amount{font-family:Literata,Georgia,serif}
 html{scroll-behavior:smooth}body{overflow-wrap:anywhere}
 .skip-link{position:absolute;left:16px;top:-100px;background:var(--paper);padding:12px;z-index:5}.skip-link:focus{top:12px}
 .site-header,.site-footer,.site-main{width:min(1160px,100%);margin:auto;padding-left:28px;padding-right:28px}

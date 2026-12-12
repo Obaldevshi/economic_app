@@ -8,7 +8,7 @@ router = APIRouter()
 
 
 @router.get("/", status_code=status.HTTP_200_OK)
-async def get_categories(
+def get_categories(
     category_service: CategoryServiceDep,
     current_user: CurrentUserDep,
     page: int = Query(1, ge=1),
@@ -34,7 +34,7 @@ async def get_categories(
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
-async def create_category(
+def create_category(
     category_service: CategoryServiceDep,
     current_user: CurrentUserDep,
     category_data: CategoryCreate
@@ -45,7 +45,7 @@ async def create_category(
 
 
 @router.put("/{category_id}", status_code=status.HTTP_200_OK)
-async def update_category(
+def update_category(
     category_service: CategoryServiceDep,
     current_user: CurrentUserDep,
     category_id: int,
@@ -57,7 +57,7 @@ async def update_category(
 
 
 @router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_category(
+def delete_category(
     category_service: CategoryServiceDep,
     current_user: CurrentUserDep,
     category_id: int
